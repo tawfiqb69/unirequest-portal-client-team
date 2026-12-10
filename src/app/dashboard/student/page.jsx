@@ -10,4 +10,4 @@ export default function StudentDashboardPage() {
       <StudentOverviewView />
     </div>
   );
-}
+}    
