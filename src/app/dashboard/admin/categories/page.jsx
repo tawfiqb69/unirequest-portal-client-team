@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import ConfirmDialog from "@/components/confirm-dialog";
 import EmptyState from "@/components/empty-state";
 import CategoryFormDialog from "./category-form-dialog";
+import PageHeader from "@/components/page-header";
 
 export default function AdminCategoriesPage() {
   const [categories, setCategories] = useState([]);
@@ -69,7 +70,7 @@ export default function AdminCategoriesPage() {
         body: JSON.stringify({ isActive: !category.isActive }),
       });
       toast.success(
-        category.isActive ? "Category deactivated" : "Category activated"
+        category.isActive ? "Category deactivated" : "Category activated",
       );
       reload();
     } catch (error) {
@@ -99,15 +100,11 @@ export default function AdminCategoriesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">Manage Categories</h1>
-          <p className="text-sm text-muted-foreground">
-            Add, edit, turn on or off, and delete request categories.
-          </p>
-        </div>
-        <Button onClick={openAdd}>Add category</Button>
-      </div>
+      <PageHeader
+        title="Manage Categories"
+        description="Add, edit, turn on or off, and delete request categories."
+        action={<Button onClick={openAdd}>Add category</Button>}
+      />
 
       {loading ? (
         <div className="space-y-3">
