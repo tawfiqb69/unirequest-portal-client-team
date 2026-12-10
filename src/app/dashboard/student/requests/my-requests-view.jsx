@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FileText } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import EmptyState from "@/components/empty-state"; // CHANGE IF NEEDED: check the props below
 import RequestFilters from "@/components/request-filters";
@@ -83,26 +82,24 @@ export default function MyRequestsView() {
       )}
 
       {!loading && !result.error && result.items.length === 0 && (
-        <EmptyState
-          icon={FileText}
+               <EmptyState
           title={hasFilters ? "No requests match your filters" : "You have no requests yet"}
           description={
             hasFilters
               ? "Try a different search or clear the filters."
               : "Choose a category and submit your first request."
           }
-          action={
-            hasFilters ? (
-              <Button variant="outline" onClick={() => router.replace("/dashboard/student/requests")}>
-                Clear filters
-              </Button>
-            ) : (
-              <Link href="/dashboard/student/new-request" className={buttonVariants()}>
-                New Request
-              </Link>
-            )
-          }
-        />
+        >
+          {hasFilters ? (
+            <Button variant="outline" onClick={() => router.replace("/dashboard/student/requests")}>
+              Clear filters
+            </Button>
+          ) : (
+            <Link href="/dashboard/student/new-request" className={buttonVariants()}>
+              New Request
+            </Link>
+          )}
+        </EmptyState>
       )}
 
       {!loading && !result.error && result.items.length > 0 && (
