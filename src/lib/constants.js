@@ -44,3 +44,10 @@ export const REQUEST_SORT_OPTIONS = [
   { value: "needed-by", label: "Needed-by date" },
 ];
 
+// Request status values (same names as the server).
+export const REQUEST_STATUS = {
+  SUBMITTED: "submitted",
+  UNDER_REVIEW: "under-review",
+  APPROVED: "approved",
+  REJECTED: "rejected",
+};
