@@ -9,6 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Image from "next/image";
+import PageHeader from "@/components/page-header";
+
 
 // Check the text fields. Returns one message per wrong field.
 const validateForm = ({ name, phone, department, universityId }) => {
@@ -115,9 +117,13 @@ const ProfileForm = ({ user, refetch }) => {
   const shownPhoto = photoPreview || user.image;
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="max-w-xl space-y-5">
-      <h1 className="text-2xl font-semibold">Update Profile</h1>
+    <>
+      <PageHeader
+        title="Update Profile"
+        description="Change your name, contact details and profile photo."
+      />
 
+      <form onSubmit={handleSubmit} noValidate className="max-w-xl space-y-5 rounded-xl border bg-card p-6 shadow-card">
       <div className="flex items-center gap-4">
         {shownPhoto ? (
           <Image src={shownPhoto} alt="Your profile" width={80} height={80} unoptimized className="h-20 w-20 rounded-full object-cover" />
@@ -171,7 +177,8 @@ const ProfileForm = ({ user, refetch }) => {
       <Button type="submit" disabled={saving}>
         {saving ? "Saving..." : "Save Changes"}
       </Button>
-    </form>
+      </form>
+    </>
   );
 };
 
